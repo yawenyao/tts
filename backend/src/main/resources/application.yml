@@ -1,0 +1,30 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: tts-backend
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+tts:
+  engine: edge-tts  # 默认 TTS 引擎: edge-tts, coqui-tts, gtts, pyttsx3
+  timeout-seconds: 300  # 超时时间（秒）
+  max-text-length: 5000  # 最大文本长度
+  python:
+    script-path: ../python-service/tts_service.py
+    executable: ../python-service/.venv/bin/python3
+  output:
+    directory: ./output
+    retention-days: 7  # 文件保留天数
+
+logging:
+  level:
+    com.tts: INFO
+    root: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"

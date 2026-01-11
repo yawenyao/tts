@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  # Python TTS 服务
+  python-service:
+    build:
+      context: ./python-service
+      dockerfile: Dockerfile
+    container_name: tts-python-service
+    volumes:
+      - ./backend/output:/app/output
+      - ./python-service/models:/app/models
+    environment:
+      - PYTHONUNBUFFERED=1
+      - TTS_HOME=/app/models
+    networks:
+      - tts-network
+    # 保持容器运行，等待后端调用
+    command: tail -f /dev/null
+
+  # Spring Boot 后端服务
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: tts-backend
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./backend/output:/app/output
+      - ./python-service:/app/python-service:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - TTS_PYTHON_SCRIPT_PATH=/app/python-service/tts_service.py
+      - TTS_PYTHON_EXECUTABLE=python3
+      - TTS_OUTPUT_DIRECTORY=/app/output
+      - DOCKER_PYTHON_SERVICE=tts-python-service
+    depends_on:
+      - python-service
+    networks:
+      - tts-network
+
+  # Vue3 前端服务
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: tts-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - tts-network
+
+networks:
+  tts-network:
+    driver: bridge
+
+volumes:
+  output-data:
+  models-data:

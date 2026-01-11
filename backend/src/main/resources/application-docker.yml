@@ -1,0 +1,19 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: tts-backend
+
+tts:
+  python:
+    script:
+      path: /app/python-service/tts_service.py
+    executable: python3
+  output:
+    directory: /app/output
+
+logging:
+  level:
+    com.tts: INFO
+    root: INFO

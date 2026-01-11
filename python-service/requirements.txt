@@ -1,0 +1,24 @@
+# TTS 引擎（至少安装一个）
+
+# edge-tts (推荐 - 质量好，免费，支持中文)
+edge-tts>=7.0.0
+
+# gTTS (Google TTS - 需要网络)
+gtts>=2.5.1
+
+# pyttsx3 (系统 TTS - 完全离线)
+pyttsx3==2.90
+
+# Coqui TTS (最佳离线实践 - 需要 Python 3.9-3.11)
+# 注意: Python 3.12 不支持，如需使用请安装 Python 3.11
+# TTS>=0.22.0
+
+# Piper TTS (轻量快速 - 可选)
+# piper-tts>=1.0.0
+
+# 基础依赖
+requests>=2.31.0
+numpy>=1.24.0
+
+# Coqui TTS 需要（如果使用 Coqui TTS）
+# torch>=2.0.0

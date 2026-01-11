@@ -1,0 +1,52 @@
+# Java
+backend/target/
+backend/.idea/
+backend/*.iml
+backend/output/
+*.class
+*.jar
+*.war
+
+# Python
+python-service/__pycache__/
+python-service/*.pyc
+python-service/*.wav
+python-service/output/
+python-service/.venv/
+python-service/venv*/
+python-service/*.wav
+*.pyc
+__pycache__/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/.npm/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Docker
+*.log
+
+# Test files
+test*.wav
+verify*.wav
+/tmp/tts_test_*.wav
+
+# Environment files
+.env
+.env.local
+.env.*.local
